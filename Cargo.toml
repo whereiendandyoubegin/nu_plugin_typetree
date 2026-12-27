@@ -4,8 +4,8 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-nu-plugin = "0.118.0"
-nu-protocol = "0.118.0"
+nu-plugin = "0.117.0"
+nu-protocol = "0.117.0"
 
 [dev-dependencies]
-nuon = "0.118.0"
+nuon = "0.117.0"
