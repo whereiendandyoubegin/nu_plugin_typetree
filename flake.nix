@@ -5,17 +5,13 @@
 
   outputs = { self, nixpkgs }:
     let
-      inherit (nixpkgs) lib;
-
-      systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
-      forAllSystems = f: lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
-
-      cargoToml = lib.importTOML ./Cargo.toml;
-
-      mkTypetree = pkgs: pkgs.rustPlatform.buildRustPackage {
-        pname = cargoToml.package.name;
-        version = cargoToml.package.version;
-
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+    in
+    {
+      packages.${system}.default = pkgs.rustPlatform.buildRustPackage {
+        pname = "nu_plugin_typetree";
+        version = "0.118.0";
         src = ./.;
         cargoLock.lockFile = ./Cargo.lock;
 
