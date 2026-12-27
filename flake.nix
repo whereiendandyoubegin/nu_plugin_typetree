@@ -13,7 +13,7 @@
     {
       packages.${system}.default = pkgs.rustPlatform.buildRustPackage {
         pname = "nu_plugin_typetree";
-        version = "0.115.1";
+        version = "0.118.0";
         src = ./.;
         cargoLock.lockFile = ./Cargo.lock;
         doCheck = false;
